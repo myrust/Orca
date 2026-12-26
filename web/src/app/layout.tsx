@@ -343,9 +343,11 @@ const LayoutWithProviders = ({ children }: { children: React.ReactNode }) => {
     return <Loader />;
   }
 
+  const isOpsConsoleHome = pathname === '/ops-console' || pathname === '/ops-console/home';
+
   const layoutContent = (
     <div className={`flex flex-col pr-[var(--bk-webchat-dock-width)] transition-[padding-right] duration-200 ease-out ${lockConsoleViewport || lockPortalHomeScroll ? 'h-screen overflow-hidden' : screenMode ? 'h-screen overflow-x-hidden' : showAppTopSide ? 'h-screen overflow-x-auto overflow-y-hidden' : 'min-h-screen'} ${!isAuthRoute && !isResponsiveAppRoute && !screenMode ? 'min-w-[1280px]' : ''}`}>
-      {isAuthenticated && hasResolvedPathname && !isAuthRoute && !hideConsoleChrome && (
+      {isAuthenticated && hasResolvedPathname && !isAuthRoute && !hideConsoleChrome && !isOpsConsoleHome && (
         <header className="sticky top-0 left-0 right-0 z-20 flex shrink-0 items-center justify-between border-b border-[var(--color-border-1)] bg-[var(--color-bg)]">
           <TopMenu />
         </header>

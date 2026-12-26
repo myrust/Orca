@@ -374,15 +374,6 @@ const UserInfo: React.FC = () => {
       },
       { type: 'divider' },
       {
-        key: 'layout',
-        label: (
-          <div ref={layoutMenuItemRef}>
-            <LayoutSwitcher onToggle={toggleLayoutPanel} />
-          </div>
-        ),
-      },
-      { type: 'divider' },
-      {
         key: 'version',
         label: (
           <div className="w-full flex justify-between items-center">

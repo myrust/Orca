@@ -233,7 +233,7 @@ const TopMenu: React.FC<TopMenuProps> = ({ hideMainMenu, hideBrand }) => {
   );
 
   return (
-    <div className="relative z-30 h-[56px] w-full shrink-0 grow-0">
+    <div className="relative z-30 h-[56px] w-full shrink-0 grow-0 border-b border-[var(--color-border-2)] bg-[var(--color-bg-1)]/88 backdrop-blur-md">
       <div
         className={`grid h-full w-full items-center ${
           appTopBrandGrid
@@ -285,7 +285,7 @@ const TopMenu: React.FC<TopMenuProps> = ({ hideMainMenu, hideBrand }) => {
               }}
             >
               <div
-                className={`flex max-w-[220px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] px-2 py-1 ${styles.nav}`}
+                className={`flex max-w-[220px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-border-2)] px-3 py-1 transition-colors hover:border-[var(--color-primary)] ${styles.nav}`}
                 data-testid="classic-app-switcher"
                 title={currentAppName || t('common.appList')}
               >
@@ -310,7 +310,7 @@ const TopMenu: React.FC<TopMenuProps> = ({ hideMainMenu, hideBrand }) => {
             <AppTopNav apps={apps} pathname={pathname} menus={menuItems} />
           ) : !hideMainMenu ? (
           <div
-            className="z-10 flex items-center justify-self-center space-x-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="z-10 flex items-center justify-self-center gap-1.5 overflow-x-auto px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             style={{ whiteSpace: 'nowrap' }}
           >
             {menuItems
@@ -327,9 +327,9 @@ const TopMenu: React.FC<TopMenuProps> = ({ hideMainMenu, hideBrand }) => {
                     prefetch={false}
                     ref={menuRefs.current[item.url] || null}
                     id={item.name}
-                    className={`flex items-center rounded-[10px] px-3 py-2 text-[14.5px] leading-[22px] ${styles.menuCol} ${isActive ? styles.active : ''}`}
+                    className={`flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium leading-[20px] transition-all ${styles.menuCol} ${isActive ? styles.active : ''}`}
                   >
-                    <Icon type={resolveMenuIcon(item)} className="mr-2 h-4 w-4" />
+                    <Icon type={resolveMenuIcon(item)} className="mr-1.5 h-4 w-4" />
                     {item.title}
                   </Link>
                 );

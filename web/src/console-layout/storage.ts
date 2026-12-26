@@ -37,18 +37,7 @@ export const normalizeConsoleChromeLayout = (value: unknown): ConsoleChromeLayou
   value === 'app-top' ? 'app-top' : DEFAULT_CONSOLE_CHROME_LAYOUT
 );
 
-export const readStoredConsoleChromeLayout = (): ConsoleChromeLayout => {
-  if (typeof window === 'undefined') {
-    return DEFAULT_CONSOLE_CHROME_LAYOUT;
-  }
-  try {
-    return normalizeConsoleChromeLayout(
-      window.localStorage.getItem(CONSOLE_CHROME_LAYOUT_STORAGE_KEY),
-    );
-  } catch {
-    return DEFAULT_CONSOLE_CHROME_LAYOUT;
-  }
-};
+export const readStoredConsoleChromeLayout = (): ConsoleChromeLayout => DEFAULT_CONSOLE_CHROME_LAYOUT;
 
 export const persistConsoleChromeLayout = (layout: ConsoleChromeLayout) => {
   try {
