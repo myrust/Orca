@@ -473,7 +473,7 @@ const Sidebar = forwardRef<SidebarRef, SidebarProps>(
         architecture: <ApartmentOutlined className={`${className} text-green-600`} />,
         screen: <DesktopOutlined className={`${className} text-cyan-600`} />,
         report: <FileTextOutlined className={`${className} text-orange-600`} />,
-        networkTopology: <BranchesOutlined className={`${className} text-blue-600`} />,
+        networkTopology: <BranchesOutlined className={`${className} text-[var(--color-primary)]`} />,
       };
       return iconMap[meta.icon];
     };
@@ -482,11 +482,11 @@ const Sidebar = forwardRef<SidebarRef, SidebarProps>(
       const className = 'text-base';
       const iconMap = {
         dashboard: <BarChartOutlined className={`${className} text-purple-600`} />,
-        topology: <Icon type="tuoputu" className={`${className} text-blue-600`} />,
+        topology: <Icon type="tuoputu" className={`${className} text-[var(--color-primary)]`} />,
         architecture: <ApartmentOutlined className={`${className} text-green-600`} />,
         screen: <DesktopOutlined className={`${className} text-cyan-600`} />,
         report: <FileTextOutlined className={`${className} text-orange-600`} />,
-        networkTopology: <BranchesOutlined className={`${className} text-blue-600`} />,
+        networkTopology: <BranchesOutlined className={`${className} text-[var(--color-primary)]`} />,
       };
       return iconMap[type];
     };

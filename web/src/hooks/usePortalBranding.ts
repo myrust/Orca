@@ -8,10 +8,10 @@ import {
   writeJsonCache,
 } from '@/utils/portalTabTitle';
 
-const DEFAULT_PORTAL_NAME = 'BlueKing Lite';
+const DEFAULT_PORTAL_NAME = 'Orca';
 const DEFAULT_PORTAL_LOGO_URL = '/logo-site.png';
 const DEFAULT_PORTAL_FAVICON_URL = '/logo-site.png';
-const DEFAULT_WATERMARK_TEXT = 'BlueKing Lite · ${username} · ${date}';
+const DEFAULT_WATERMARK_TEXT = 'Orca · ${username} · ${date}';
 const PORTAL_BRANDING_EVENT = 'portal-branding-updated';
 
 export interface PortalBrandingState {

@@ -9,6 +9,8 @@ export const createAntdTheme = (
   cssVar: true,
   algorithm: mode === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
   token: {
+    fontFamily: 'var(--font-sans)',
+    fontFamilyCode: 'var(--font-mono)',
     colorPrimary: tokens.interactionPrimary,
     colorLink: tokens.textLink,
     colorLinkHover: tokens.textLink,

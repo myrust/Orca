@@ -5,14 +5,14 @@ import React, { useEffect, useState } from 'react';
 const TARGET_VISIBLE_HEIGHT_PX = 28;
 const ALPHA_THRESHOLD = 8;
 
-/** logo-site.png 实测：画布 1117×1034，可视图案 835×738，四周约 144px 透明留白。 */
+/** logo-site.png 实测（Orca 透明底）：画布 248×337，可视图案 236×325，四周约 6px 透明留白。 */
 const DEFAULT_LOGO_CROP: LogoCrop = {
-  boxWidth: (TARGET_VISIBLE_HEIGHT_PX * 835) / 738,
+  boxWidth: (TARGET_VISIBLE_HEIGHT_PX * 236) / 325,
   boxHeight: TARGET_VISIBLE_HEIGHT_PX,
-  imgWidth: (TARGET_VISIBLE_HEIGHT_PX * 1117) / 738,
-  imgHeight: (TARGET_VISIBLE_HEIGHT_PX * 1034) / 738,
-  offsetX: (-TARGET_VISIBLE_HEIGHT_PX * 144) / 738,
-  offsetY: (-TARGET_VISIBLE_HEIGHT_PX * 144) / 738,
+  imgWidth: (TARGET_VISIBLE_HEIGHT_PX * 248) / 325,
+  imgHeight: (TARGET_VISIBLE_HEIGHT_PX * 337) / 325,
+  offsetX: (-TARGET_VISIBLE_HEIGHT_PX * 6) / 325,
+  offsetY: (-TARGET_VISIBLE_HEIGHT_PX * 6) / 325,
 };
 
 interface LogoCrop {

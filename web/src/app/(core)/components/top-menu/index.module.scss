@@ -38,8 +38,9 @@
 /* 子菜单面板样式 */
 :global(.top-menu-submenu-popover) {
   .ant-popover-inner {
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    border: 1px solid var(--color-border-2);
+    box-shadow: 0 12px 30px rgba(2, 11, 20, 0.14);
   }
   
   .ant-popover-title {

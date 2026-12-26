@@ -412,7 +412,7 @@ const ControlPage = () => {
                     onDragEnd={handleDragEnd}
                     className={`
                       ${styles.dragIndicator} flex items-center gap-2 px-3 py-1.5 rounded-md cursor-move transition-all
-                      bg-blue-50
+                      bg-[var(--color-primary-1)]
                       ${draggedItem?.id === app.id ? 'opacity-50' : ''}
                       ${indicatorPosition === 'left' ? styles.activeLeft : ''}
                       ${indicatorPosition === 'right' ? styles.activeRight : ''}
