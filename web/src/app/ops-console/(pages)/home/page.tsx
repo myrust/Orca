@@ -40,6 +40,17 @@ const MINT_PALETTE = {
   pillBorder: 'rgba(255, 255, 255, 0.85)',
 };
 
+const ICON_OPTICAL_SCALE: Record<string, number> = {
+  opspilot: 1.04,
+  moxingguanli1: 1.04,
+  'system-manager': 1.04,
+  monitor: 1.08,
+  alarm: 1.12,
+  gongju: 1.15,
+  liuchengguanli1: 1.12,
+  node: 1.12,
+};
+
 const ORCA_PALETTE = {
   bg: 'radial-gradient(circle at 12% 88%, rgba(0, 229, 200, 0.12) 0%, transparent 48%), radial-gradient(circle at 86% 12%, rgba(0, 229, 200, 0.08) 0%, transparent 46%), linear-gradient(155deg, #020b14 0%, #050f1f 55%, #071929 100%)',
   cardBg: 'rgba(9, 25, 41, 0.9)',
@@ -296,7 +307,7 @@ const ControlPage = () => {
                 backgroundColor: palette.pillBg,
               }}
             >
-              <BrandLogo src={logoUrl} />
+              <BrandLogo src={logoUrl} size={36} />
             </div>
             <span
               className="font-display truncate text-lg font-semibold tracking-wide"
@@ -452,7 +463,13 @@ const ControlPage = () => {
                         backgroundColor: palette.iconWellBg,
                       }}
                     >
-                      <Icon type={cardData.icon || cardData.name} className="text-4xl" />
+                      <Icon
+                        type={cardData.icon || cardData.name}
+                        className="text-4xl"
+                        style={{
+                          transform: `scale(${ICON_OPTICAL_SCALE[cardData.icon || cardData.name] ?? 1})`,
+                        }}
+                      />
                     </div>
                     <span
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200"

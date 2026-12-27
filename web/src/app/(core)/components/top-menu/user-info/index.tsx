@@ -493,7 +493,7 @@ const UserInfo: React.FC = () => {
         </Dropdown>
       )}
       {/* 组选择面板 */}
-      {groupPanelVisible && (
+      {groupPanelVisible && createPortal(
         <>
           {/* 透明遮罩层 - 点击关闭面板 */}
           <div
@@ -520,7 +520,8 @@ const UserInfo: React.FC = () => {
           >
             {groupPanelContent}
           </div>
-        </>
+        </>,
+        document.body,
       )}
       {homepagePanelVisible && createPortal(
         <>

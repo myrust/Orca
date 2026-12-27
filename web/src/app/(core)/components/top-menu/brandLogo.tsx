@@ -2,18 +2,18 @@
 
 import React, { useEffect, useState } from 'react';
 
-const TARGET_VISIBLE_HEIGHT_PX = 28;
+const DEFAULT_VISIBLE_HEIGHT_PX = 28;
 const ALPHA_THRESHOLD = 8;
 
 /** logo-site.png 实测（Orca 透明底）：画布 248×337，可视图案 236×325，四周约 6px 透明留白。 */
-const DEFAULT_LOGO_CROP: LogoCrop = {
-  boxWidth: (TARGET_VISIBLE_HEIGHT_PX * 236) / 325,
-  boxHeight: TARGET_VISIBLE_HEIGHT_PX,
-  imgWidth: (TARGET_VISIBLE_HEIGHT_PX * 248) / 325,
-  imgHeight: (TARGET_VISIBLE_HEIGHT_PX * 337) / 325,
-  offsetX: (-TARGET_VISIBLE_HEIGHT_PX * 6) / 325,
-  offsetY: (-TARGET_VISIBLE_HEIGHT_PX * 6) / 325,
-};
+const buildDefaultLogoCrop = (targetHeight: number): LogoCrop => ({
+  boxWidth: (targetHeight * 236) / 325,
+  boxHeight: targetHeight,
+  imgWidth: (targetHeight * 248) / 325,
+  imgHeight: (targetHeight * 337) / 325,
+  offsetX: (-targetHeight * 6) / 325,
+  offsetY: (-targetHeight * 6) / 325,
+});
 
 interface LogoCrop {
   boxWidth: number;
@@ -26,15 +26,16 @@ interface LogoCrop {
 
 interface BrandLogoProps {
   src: string;
+  size?: number;
 }
 
 const isDefaultLogo = (src: string) => src.includes('logo-site.png');
 
-const fallbackCrop = (src: string): LogoCrop | null => (
-  isDefaultLogo(src) ? DEFAULT_LOGO_CROP : null
+const fallbackCrop = (src: string, targetHeight: number): LogoCrop | null => (
+  isDefaultLogo(src) ? buildDefaultLogoCrop(targetHeight) : null
 );
 
-const measureVisibleLogo = (img: HTMLImageElement): LogoCrop | null => {
+const measureVisibleLogo = (img: HTMLImageElement, targetHeight: number): LogoCrop | null => {
   const width = img.naturalWidth;
   const height = img.naturalHeight;
   if (!width || !height) {
@@ -72,10 +73,10 @@ const measureVisibleLogo = (img: HTMLImageElement): LogoCrop | null => {
 
     const visibleWidth = maxX - minX + 1;
     const visibleHeight = maxY - minY + 1;
-    const scale = TARGET_VISIBLE_HEIGHT_PX / visibleHeight;
+    const scale = targetHeight / visibleHeight;
     return {
       boxWidth: visibleWidth * scale,
-      boxHeight: TARGET_VISIBLE_HEIGHT_PX,
+      boxHeight: targetHeight,
       imgWidth: width * scale,
       imgHeight: height * scale,
       offsetX: -minX * scale,
@@ -86,16 +87,16 @@ const measureVisibleLogo = (img: HTMLImageElement): LogoCrop | null => {
   }
 };
 
-/** 顶栏品牌 Logo：按可视图案高度收到 28px，裁掉图片自身透明留白。 */
-const BrandLogo: React.FC<BrandLogoProps> = ({ src }) => {
-  const [crop, setCrop] = useState<LogoCrop | null>(() => fallbackCrop(src));
+/** 顶栏品牌 Logo：按可视图案高度缩放（默认 28px），裁掉图片自身透明留白。 */
+const BrandLogo: React.FC<BrandLogoProps> = ({ src, size = DEFAULT_VISIBLE_HEIGHT_PX }) => {
+  const [crop, setCrop] = useState<LogoCrop | null>(() => fallbackCrop(src, size));
 
   useEffect(() => {
-    setCrop(fallbackCrop(src));
-  }, [src]);
+    setCrop(fallbackCrop(src, size));
+  }, [src, size]);
 
   const applyMeasure = (img: HTMLImageElement) => {
-    const measured = measureVisibleLogo(img);
+    const measured = measureVisibleLogo(img, size);
     if (measured) {
       setCrop(measured);
     }
@@ -106,7 +107,8 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ src }) => {
       <img
         src={src}
         alt="logo"
-        className="block h-7 w-auto max-w-24 shrink-0 object-contain"
+        className="block w-auto max-w-24 shrink-0 object-contain"
+        style={{ height: size }}
         onLoad={(event) => applyMeasure(event.currentTarget)}
       />
     );

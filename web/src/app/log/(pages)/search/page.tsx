@@ -639,7 +639,7 @@ const SearchView: React.FC = () => {
   return (
     <div className={`${searchStyle.search} w-full`}>
       <Spin spinning={pageLoading}>
-        <Card bordered={false} className={searchStyle.searchCondition}>
+        <Card variant="borderless" className={searchStyle.searchCondition}>
           <div className="flex items-center">
             <b className="mr-3 shrink-0">{t('log.search.searchCriteria')}</b>
             <div className="flex min-w-0 flex-1">
@@ -740,7 +740,7 @@ const SearchView: React.FC = () => {
           </div>
         </div>
         {isList ? (
-          <Card bordered={false} className="[&_.ant-card-body]:!p-0">
+          <Card variant="borderless" className="[&_.ant-card-body]:!p-0">
             <Spin spinning={chartLoading}>
               <div className="p-[14px]">
                 <Collapse

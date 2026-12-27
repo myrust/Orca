@@ -94,9 +94,18 @@ class Command(BaseCommand):
             key="otp_whitelist",
             defaults={"value": default_otp_whitelist_value()},
         )
-        SystemSettings.objects.get_or_create(key="portal_name", defaults={"value": "Orca"})
+        portal_name, created = SystemSettings.objects.get_or_create(key="portal_name", defaults={"value": "Orca"})
+        if not created and portal_name.value == "BlueKing Lite":
+            portal_name.value = "Orca"
+            portal_name.save(update_fields=["value"])
         SystemSettings.objects.get_or_create(key="portal_logo_url", defaults={"value": ""})
         SystemSettings.objects.get_or_create(key="portal_favicon_url", defaults={"value": ""})
         SystemSettings.objects.get_or_create(key="watermark_enabled", defaults={"value": "0"})
-        SystemSettings.objects.get_or_create(key="watermark_text", defaults={"value": "Orca · ${username} · ${date}"})
+        watermark_text, created = SystemSettings.objects.get_or_create(
+            key="watermark_text",
+            defaults={"value": "Orca · ${username} · ${date}"},
+        )
+        if not created and watermark_text.value == "BlueKing Lite · ${username} · ${date}":
+            watermark_text.value = "Orca · ${username} · ${date}"
+            watermark_text.save(update_fields=["value"])
         init_builtin_platform_login_auth()
